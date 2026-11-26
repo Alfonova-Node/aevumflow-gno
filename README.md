@@ -8,6 +8,16 @@ Live on the **onyx-1** testnet:
 gno.land/r/g1whjsq53u7nlpzp3lqx8pugma4jad5u6n6wz5rm/aevumflow
 ```
 
+- gnoweb: https://onyx.testnets.gno.land/r/g1whjsq53u7nlpzp3lqx8pugma4jad5u6n6wz5rm/aevumflow
+- E2E proven on-chain: invoice #1 `400000ugnot` → Funded → **Settled** (1% fee),
+  invoice #2 `250000ugnot` → Funded → deadline passed → **Refunded**.
+
+```
+| id | amount      | status   | memo                  |
+| 1  | 400000ugnot | Settled  | logo design for tavern|
+| 2  | 250000ugnot | Refunded | refund path demo      |
+```
+
 ## The problem
 
 Invoice payments today run on trust:

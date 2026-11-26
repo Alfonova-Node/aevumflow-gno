@@ -113,7 +113,18 @@ def parse_qeval(res: dict):
     m = re.search(r"(?:^|\n)data:\s*(.+)", res["output"])
     if not m:
         return None, res["output"]
-    return m.group(1).strip(), None
+    raw = m.group(1).strip()
+    # gno prints values like "(0 uint64)", "(\"x\" string)",
+    # "(\"g1...\" .uverse.address)"
+    num = re.match(r"\((-?\d+)(?:\s+\w+)?\)$", raw)
+    if num:
+        return num.group(1), None
+    typed = re.match(r'^\("(.*?)"(?:\s+[\w.]+)?\)$', raw)
+    if typed:
+        return typed.group(1), None
+    if raw.startswith('"') and raw.endswith('"'):
+        return raw[1:-1], None
+    return raw, None
 
 
 # --- handlers -----------------------------------------------------------------
